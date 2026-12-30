@@ -649,3 +649,27 @@ body {
     gap: 0.35rem;
   }
 }
+
+/* Upgraded section details */
+.about-details {
+  margin-bottom: 2rem;
+}
+
+.detail-meta {
+  list-style: none;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.course-meta {
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
