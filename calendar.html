@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>School Calendar — Generic Middle School</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%231d4e89%27/%3E%3Crect%20x%3D%274%27%20y%3D%274%27%20width%3D%2756%27%20height%3D%2756%27%20rx%3D%2711%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.25%27%20stroke-width%3D%272%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2740%27%20text-anchor%3D%27middle%27%20font-family%3D%27system-ui%2C-apple-system%2CSegoe%20UI%2CRoboto%2Csans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20letter-spacing%3D%271%27%3EGMS%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="calendar.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html#home" class="brand">
+          <span class="brand-badge" aria-hidden="true">GMS</span>
+          <span>Generic Middle School</span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+          <a href="index.html#portals">Quick Access</a>
+          <a href="index.html#about">About</a>
+          <a href="calendar.html" class="active-link" aria-current="page"
+            >Calendar</a
+          >
+          <a href="index.html#courses">Courses</a>
+          <a href="index.html#staff">Staff &amp; Contact</a>
+          <a href="index.html#what-it-took" class="meta-link">What It Took</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Page Header -->
+      <section class="page-banner">
+        <div class="container">
+          <p class="eyebrow">Inaugural Year &bull; August 2026 – May 2027</p>
+          <h1>School Calendar &amp; Bell Schedules</h1>
+          <p class="hero-lead">
+            Because Generic Middle School was founded in 2026 and launched its
+            first school year in August 2026 through May 2027 (with summer break
+            beginning in late May), this calendar covers our inaugural
+            August–May term.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Monthly Calendar -->
+      <section class="section">
+        <div class="container">
+          <div class="cal-controls">
+            <div class="month-nav">
+              <button
+                type="button"
+                id="prev-month"
+                class="btn btn-outline"
+                aria-label="Previous month"
+              >
+                &larr; Prev
+              </button>
+              <h2 id="month-label" class="month-label">December 2026</h2>
+              <button
+                type="button"
+                id="next-month"
+                class="btn btn-outline"
+                aria-label="Next month"
+              >
+                Next &rarr;
+              </button>
+            </div>
+            <div
+              class="filter-bar"
+              role="group"
+              aria-label="Filter calendar categories"
+            >
+              <button
+                type="button"
+                class="filter-btn active"
+                data-cal-filter="all"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-cal-filter="holiday"
+              >
+                Holidays
+              </button>
+              <button type="button" class="filter-btn" data-cal-filter="break">
+                Breaks / No School
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-cal-filter="teacher"
+              >
+                Teacher Workdays
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-cal-filter="academic"
+              >
+                Academic
+              </button>
+              <button type="button" class="filter-btn" data-cal-filter="campus">
+                Campus Life
+              </button>
+            </div>
+          </div>
+
+          <div class="cal-legend" aria-label="Event category legend">
+            <span><i class="dot dot-holiday"></i> Federal/State Holiday</span>
+            <span><i class="dot dot-break"></i> School Break / No School</span>
+            <span><i class="dot dot-teacher"></i> Teacher Workday / PD</span>
+            <span
+              ><i class="dot dot-academic"></i> Academic / Early Release</span
+            >
+            <span><i class="dot dot-campus"></i> Campus Event</span>
+          </div>
+
+          <div class="cal-grid-wrap">
+            <div class="cal-weekdays" aria-hidden="true">
+              <div>Sun</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+            </div>
+            <div
+              id="calendar-grid"
+              class="cal-grid"
+              role="region"
+              aria-label="Monthly calendar grid"
+            ></div>
+          </div>
+
+          <div id="selected-month-events" class="month-events-box">
+            <h3 id="events-heading">Events in December 2026</h3>
+            <ul id="calendar-list" class="calendar-list"></ul>
+            <p id="no-events-msg" class="empty-msg" hidden>
+              No events match this filter for the selected month.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inaugural Year Key Dates Summary -->
+      <section id="key-dates" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <h2>Inaugural Term Key Dates (Aug 2026 – May 2027)</h2>
+            <p>
+              First-year milestones, holidays, breaks, and grading deadlines
+              leading into summer break.
+            </p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h3>Semester 1 (Fall 2026)</h3>
+              <ul class="compact-bullets">
+                <li><strong>Aug 17:</strong> Inaugural First Day of School</li>
+                <li><strong>Sep 7:</strong> Labor Day (No School)</li>
+                <li><strong>Oct 12:</strong> Indigenous Peoples' Day / PD</li>
+                <li><strong>Oct 16:</strong> End of Quarter 1</li>
+                <li><strong>Nov 11:</strong> Veterans Day (No School)</li>
+                <li><strong>Nov 25–27:</strong> Thanksgiving Break</li>
+                <li><strong>Dec 18:</strong> End of Quarter 2 / Sem 1</li>
+                <li><strong>Dec 21 – Jan 1:</strong> Winter Break</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Semester 2 (Spring 2027)</h3>
+              <ul class="compact-bullets">
+                <li><strong>Jan 4:</strong> Classes Resume (Sem 2)</li>
+                <li><strong>Jan 18:</strong> MLK Jr. Day (No School)</li>
+                <li><strong>Feb 15:</strong> Presidents' Day (No School)</li>
+                <li><strong>Mar 12:</strong> End of Quarter 3</li>
+                <li><strong>Mar 22–26:</strong> Spring Break</li>
+                <li><strong>Apr 2:</strong> Spring Holiday (No School)</li>
+                <li><strong>May 26:</strong> Last Day of School (Min. Day)</li>
+                <li><strong>May 27:</strong> Summer Break Begins</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Teacher &amp; Family Days</h3>
+              <ul class="compact-bullets">
+                <li><strong>Aug 13–14:</strong> Inaugural Staff Prep Days</li>
+                <li><strong>Sep 24:</strong> Back-to-School Night</li>
+                <li><strong>Oct 22–23:</strong> Parent Conferences</li>
+                <li>
+                  <strong>Jan 15:</strong> Teacher Grading Day (No Students)
+                </li>
+                <li><strong>Mar 19:</strong> Professional Dev. Day</li>
+                <li><strong>Apr 15:</strong> Open House (6:00 PM)</li>
+                <li><strong>Every 1st Wed:</strong> Early Release (1:30 PM)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bell Schedules Switcher -->
+      <section id="bell-schedules" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Bell Schedules</h2>
+            <p>
+              Switch between Regular, Early Release (1st Wednesday), and Minimum
+              Day schedules.
+            </p>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Bell schedule types">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              aria-selected="true"
+              data-schedule="regular"
+            >
+              Regular Day
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-schedule="early"
+            >
+              Early Release
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-schedule="minimum"
+            >
+              Minimum Day
+            </button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Period</th>
+                  <th scope="col">Start</th>
+                  <th scope="col">End</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>&copy; 2026–2027 Generic Middle School &bull; Founded 2026</p>
+        <a href="index.html" class="back-top">&larr; Back to Home</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="calendar.js"></script>
+  </body>
+</html>
